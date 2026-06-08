@@ -12,14 +12,22 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #f7f5ef;
-        --surface: #ffffff;
-        --text: #202124;
-        --muted: #5f6368;
-        --accent: #0f766e;
-        --accent-strong: #115e59;
-        --line: #dedbd2;
-        --shadow: 0 18px 42px rgba(32, 33, 36, 0.12);
+        --primary: #0066cc;
+        --primary-focus: #0071e3;
+        --primary-on-dark: #2997ff;
+        --canvas: #ffffff;
+        --canvas-parchment: #f5f5f7;
+        --surface-pearl: #fafafc;
+        --surface-tile-1: #272729;
+        --surface-tile-2: #2a2a2c;
+        --surface-black: #000000;
+        --ink: #1d1d1f;
+        --body-on-dark: #ffffff;
+        --body-muted: #cccccc;
+        --ink-muted-80: #333333;
+        --ink-muted-48: #7a7a7a;
+        --hairline: #e0e0e0;
+        --product-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
       }
 
       * {
@@ -32,99 +40,216 @@
 
       body {
         margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Arial, Helvetica, sans-serif;
-        line-height: 1.6;
+        background: var(--canvas-parchment);
+        color: var(--ink);
+        font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.47;
+        letter-spacing: -0.374px;
       }
 
       a {
-        color: var(--accent-strong);
+        color: var(--primary);
       }
 
       a:focus-visible,
       button:focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 4px;
+        border-radius: 9999px;
+        outline: 2px solid var(--primary-focus);
+        outline-offset: 3px;
       }
 
       .skip-link {
         position: absolute;
-        left: 1rem;
-        top: 1rem;
-        z-index: 10;
-        transform: translateY(-160%);
-        border-radius: 0.5rem;
-        background: var(--text);
-        color: #ffffff;
-        padding: 0.7rem 0.9rem;
+        top: 8px;
+        left: 8px;
+        z-index: 20;
+        transform: translateY(-140%);
+        border-radius: 9999px;
+        background: var(--primary);
+        color: var(--body-on-dark);
+        padding: 11px 22px;
+        text-decoration: none;
       }
 
       .skip-link:focus {
         transform: translateY(0);
       }
 
-      header {
-        border-bottom: 1px solid var(--line);
-        background: rgba(247, 245, 239, 0.92);
+      .global-nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        height: 44px;
+        background: var(--surface-black);
+        color: var(--body-on-dark);
       }
 
-      .nav,
-      main,
-      footer {
-        width: min(1080px, calc(100% - 2rem));
+      .global-nav__inner,
+      .sub-nav__inner,
+      .tile__inner,
+      .footer__inner {
+        width: min(100% - 40px, 1440px);
         margin: 0 auto;
       }
 
-      .nav {
+      .global-nav__inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 1rem 0;
+        height: 44px;
+        max-width: 980px;
       }
 
-      .brand {
-        color: var(--text);
-        font-size: 1rem;
-        font-weight: 700;
+      .brand-mark {
+        color: var(--body-on-dark);
+        font-family: "SF Pro Display", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: -0.12px;
         text-decoration: none;
       }
 
-      nav ul {
+      .global-nav ul,
+      .sub-nav ul {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.8rem 1.2rem;
-        justify-content: flex-end;
+        align-items: center;
         margin: 0;
         padding: 0;
         list-style: none;
       }
 
-      nav a {
-        color: var(--muted);
-        font-size: 0.95rem;
+      .global-nav ul {
+        gap: 20px;
+      }
+
+      .global-nav a {
+        color: var(--body-on-dark);
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: -0.12px;
+        opacity: 0.82;
         text-decoration: none;
       }
 
-      nav a:hover {
-        color: var(--text);
+      .global-nav a:hover {
+        opacity: 1;
       }
 
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
-        gap: clamp(2rem, 5vw, 4.5rem);
+      .menu-dot {
+        display: none;
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
+      }
+
+      .menu-dot::before,
+      .menu-dot::after {
+        position: absolute;
+        left: 13px;
+        width: 18px;
+        border-top: 1px solid var(--body-on-dark);
+        content: "";
+      }
+
+      .menu-dot::before {
+        top: 17px;
+      }
+
+      .menu-dot::after {
+        top: 26px;
+      }
+
+      .sub-nav {
+        position: sticky;
+        top: 44px;
+        z-index: 9;
+        min-height: 52px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(245, 245, 247, 0.8);
+        backdrop-filter: saturate(180%) blur(20px);
+      }
+
+      .sub-nav__inner {
+        display: flex;
         align-items: center;
-        padding: clamp(3rem, 8vw, 6rem) 0;
+        justify-content: space-between;
+        min-height: 52px;
+        max-width: 980px;
+        gap: 24px;
       }
 
-      .eyebrow {
-        margin: 0 0 0.75rem;
-        color: var(--accent-strong);
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-transform: uppercase;
+      .sub-nav__title {
+        color: var(--ink);
+        font-family: "SF Pro Display", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.19;
+        letter-spacing: 0.231px;
+        text-decoration: none;
+      }
+
+      .sub-nav ul {
+        gap: 18px;
+      }
+
+      .sub-nav a {
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.29;
+        letter-spacing: -0.224px;
+        text-decoration: none;
+      }
+
+      .sub-nav a:not(.button):hover {
+        color: var(--primary);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .tile {
+        min-height: calc(100svh - 96px);
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .tile--light {
+        background: var(--canvas);
+        color: var(--ink);
+      }
+
+      .tile--parchment {
+        background: var(--canvas-parchment);
+        color: var(--ink);
+      }
+
+      .tile--dark {
+        background: var(--surface-tile-1);
+        color: var(--body-on-dark);
+      }
+
+      .tile--dark-2 {
+        background: var(--surface-tile-2);
+        color: var(--body-on-dark);
+      }
+
+      .tile__inner {
+        display: grid;
+        place-items: center;
+        min-height: calc(100svh - 256px);
+      }
+
+      .tile__copy {
+        width: min(100%, 760px);
+        margin: 0 auto;
       }
 
       h1,
@@ -134,24 +259,53 @@
         margin-top: 0;
       }
 
+      h1,
+      h2 {
+        font-family: "SF Pro Display", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-weight: 600;
+      }
+
       h1 {
-        max-width: 12ch;
-        margin-bottom: 1rem;
-        font-size: clamp(2.7rem, 8vw, 5.8rem);
-        line-height: 0.98;
+        margin-bottom: 8px;
+        font-size: clamp(2.125rem, 5vw, 3.5rem);
+        line-height: 1.07;
+        letter-spacing: -0.28px;
       }
 
-      .intro {
-        max-width: 64ch;
-        color: var(--muted);
-        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      h2 {
+        margin-bottom: 8px;
+        font-size: clamp(2.125rem, 4vw, 2.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.374px;
       }
 
-      .actions {
+      .tagline {
+        margin-bottom: 16px;
+        font-size: clamp(1.3125rem, 3vw, 1.75rem);
+        font-weight: 400;
+        line-height: 1.14;
+        letter-spacing: 0.196px;
+      }
+
+      .body-copy {
+        width: min(100%, 680px);
+        margin-right: auto;
+        margin-bottom: 0;
+        margin-left: auto;
+      }
+
+      .tile--dark .body-copy,
+      .tile--dark-2 .body-copy {
+        color: var(--body-muted);
+      }
+
+      .cta-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.8rem;
-        margin-top: 1.75rem;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
       }
 
       .button {
@@ -159,125 +313,196 @@
         align-items: center;
         justify-content: center;
         min-height: 44px;
-        border: 1px solid var(--accent);
-        border-radius: 0.45rem;
-        padding: 0.72rem 1rem;
-        background: var(--accent);
-        color: #ffffff;
-        font-weight: 700;
+        border: 1px solid var(--primary);
+        border-radius: 9999px;
+        padding: 11px 22px;
+        background: var(--primary);
+        color: var(--body-on-dark);
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.374px;
+        text-decoration: none;
+        transition: transform 120ms ease;
+      }
+
+      .button:active {
+        transform: scale(0.95);
+      }
+
+      .button--secondary {
+        background: transparent;
+        color: var(--primary);
+      }
+
+      .tile--dark .button--secondary,
+      .tile--dark-2 .button--secondary {
+        color: var(--primary-on-dark);
+        border-color: var(--primary-on-dark);
+      }
+
+      .profile-wrap {
+        margin-top: 48px;
+      }
+
+      .profile-wrap img {
+        display: block;
+        width: min(56vw, 360px);
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: var(--product-shadow);
+      }
+
+      .utility-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        width: min(100%, 980px);
+        margin: 48px auto 0;
+        text-align: left;
+      }
+
+      .utility-card {
+        min-height: 100%;
+        border: 1px solid var(--hairline);
+        border-radius: 18px;
+        background: var(--canvas);
+        padding: 24px;
+      }
+
+      .utility-card h3 {
+        margin-bottom: 8px;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.24;
+        letter-spacing: -0.374px;
+      }
+
+      .utility-card p {
+        margin-bottom: 16px;
+        color: var(--ink-muted-80);
+      }
+
+      .utility-card a {
+        color: var(--primary);
         text-decoration: none;
       }
 
-      .button.secondary {
-        background: transparent;
-        color: var(--accent-strong);
-      }
-
-      .profile-card {
-        justify-self: center;
-      }
-
-      .profile-card img {
-        display: block;
-        width: min(100%, 280px);
-        height: auto;
-        aspect-ratio: 1;
-        border: 8px solid var(--surface);
-        border-radius: 50%;
-        box-shadow: var(--shadow);
-        object-fit: cover;
-      }
-
-      section {
-        padding: 3rem 0;
-        border-top: 1px solid var(--line);
-      }
-
-      h2 {
-        margin-bottom: 1rem;
-        font-size: clamp(1.65rem, 4vw, 2.25rem);
-        line-height: 1.15;
-      }
-
-      .section-lead {
-        max-width: 70ch;
-        color: var(--muted);
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
-        margin-top: 1.5rem;
-      }
-
-      .card {
-        min-height: 100%;
-        border: 1px solid var(--line);
-        border-radius: 0.5rem;
-        background: var(--surface);
-        padding: 1.25rem;
-      }
-
-      .card h3 {
-        margin-bottom: 0.45rem;
-        font-size: 1.05rem;
-      }
-
-      .card p {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .resume-panel {
+      .resume-strip {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 1.25rem;
-        border: 1px solid var(--line);
-        border-radius: 0.5rem;
-        background: var(--surface);
-        padding: 1.25rem;
+        justify-content: center;
+        gap: 24px;
+        width: min(100%, 720px);
+        margin: 48px auto 0;
+        border: 1px solid var(--hairline);
+        border-radius: 18px;
+        background: var(--canvas);
+        padding: 24px;
+        text-align: left;
       }
 
-      .resume-panel p {
+      .resume-strip p {
         margin-bottom: 0;
-        color: var(--muted);
+        color: var(--ink-muted-80);
       }
 
-      footer {
-        padding: 2rem 0;
-        color: var(--muted);
-        font-size: 0.95rem;
+      .footer {
+        background: var(--canvas-parchment);
+        color: var(--ink-muted-48);
+        padding: 64px 0;
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: -0.12px;
       }
 
-      @media (max-width: 760px) {
-        .nav {
-          align-items: flex-start;
-          flex-direction: column;
+      .footer__inner {
+        max-width: 980px;
+      }
+
+      .footer p {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 833px) {
+        .global-nav__inner,
+        .sub-nav__inner,
+        .tile__inner,
+        .footer__inner {
+          width: min(100% - 32px, 980px);
         }
 
-        nav ul {
-          justify-content: flex-start;
+        .global-nav nav {
+          display: none;
         }
 
-        .hero,
-        .grid {
+        .menu-dot {
+          display: block;
+        }
+
+        .sub-nav ul li:not(:last-child) {
+          display: none;
+        }
+
+        .tile {
+          min-height: auto;
+          padding: 64px 0;
+        }
+
+        .tile__inner {
+          min-height: auto;
+        }
+
+        .utility-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          font-size: 17px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        h2 {
+          font-size: 34px;
+        }
+
+        .tagline {
+          font-size: 21px;
+        }
+
+        .tile {
+          padding: 56px 0;
+        }
+
+        .profile-wrap img {
+          width: min(80vw, 280px);
+        }
+
+        .utility-grid {
           grid-template-columns: 1fr;
         }
 
-        .profile-card {
-          justify-self: start;
-          order: -1;
-        }
-
-        .profile-card img {
-          width: 176px;
-        }
-
-        .resume-panel {
+        .resume-strip {
           align-items: flex-start;
           flex-direction: column;
+        }
+      }
+
+      @media (max-width: 419px) {
+        h1,
+        h2 {
+          font-size: 28px;
+        }
+
+        .tile {
+          padding: 48px 0;
         }
       }
     </style>
@@ -285,107 +510,145 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-      <div class="nav">
-        <a class="brand" href="#">ldhdev916</a>
-        <nav aria-label="Primary navigation">
+    <header class="global-nav">
+      <div class="global-nav__inner">
+        <a class="brand-mark" href="#" aria-label="ldhdev916 home">ldhdev916</a>
+        <nav aria-label="Global navigation">
           <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#resume">Resume</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#resume">CV</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
+        <button class="menu-dot" type="button" aria-label="Menu"></button>
       </div>
     </header>
 
+    <div class="sub-nav">
+      <div class="sub-nav__inner">
+        <a class="sub-nav__title" href="#">Personal Site</a>
+        <nav aria-label="Page navigation">
+          <ul>
+            <li><a href="#about">Overview</a></li>
+            <li><a href="#work">Projects</a></li>
+            <li><a href="#contact">Links</a></li>
+            <li><a class="button" href="assets/cv.pdf">View CV</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
     <main id="main">
-      <section class="hero" aria-labelledby="intro-title">
-        <div>
-          <p class="eyebrow">Personal website</p>
-          <h1 id="intro-title">Hi, I'm ldhdev916.</h1>
-          <p class="intro">
-            I build practical, thoughtful software and enjoy turning ideas into
-            clear, usable experiences. This page is a simple home for my work,
-            background, and resume.
-          </p>
-          <div class="actions" aria-label="Primary actions">
-            <a class="button" href="assets/cv.pdf">View CV</a>
-            <a class="button secondary" href="#projects">See Projects</a>
+      <section class="tile tile--light" aria-labelledby="hero-title">
+        <div class="tile__inner">
+          <div class="tile__copy">
+            <h1 id="hero-title">ldhdev916</h1>
+            <p class="tagline">Practical software. Quietly polished.</p>
+            <div class="cta-row" aria-label="Primary actions">
+              <a class="button" href="#work">See Work</a>
+              <a class="button button--secondary" href="assets/cv.pdf">View CV</a>
+            </div>
+            <div class="profile-wrap">
+              <img
+                src="assets/profile.png"
+                width="420"
+                height="420"
+                alt="Profile photo of ldhdev916"
+                fetchpriority="high"
+              >
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="profile-card">
-          <img
-            src="assets/profile.png"
-            width="420"
-            height="420"
-            alt="Profile photo of ldhdev916"
-          >
+      <section id="about" class="tile tile--dark" aria-labelledby="about-title">
+        <div class="tile__inner">
+          <div class="tile__copy">
+            <h2 id="about-title">Built with care.</h2>
+            <p class="tagline">Readable systems, useful interfaces, steady craft.</p>
+            <p class="body-copy">
+              I like turning unclear ideas into software that feels direct,
+              durable, and easy to live with. My work centers on web experiences,
+              developer workflows, and product details that remove friction.
+            </p>
+            <div class="cta-row">
+              <a class="button" href="#resume">Resume</a>
+              <a class="button button--secondary" href="#contact">Contact</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p class="section-lead">
-          I care about software that is reliable, readable, and pleasant to use.
-          My work spans web development, product thinking, and the steady craft
-          of making systems easier for people to understand.
-        </p>
-      </section>
-
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <p class="section-lead">
-          A few areas I like working in. Replace these with specific project
-          links as your portfolio grows.
-        </p>
-        <div class="grid">
-          <article class="card">
-            <h3>Web Applications</h3>
-            <p>
-              Responsive interfaces focused on clarity, accessibility, and
-              maintainable front-end code.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Developer Tools</h3>
-            <p>
-              Utilities and workflows that make everyday engineering tasks
-              faster and easier to repeat.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Learning Notes</h3>
-            <p>
-              Small experiments, write-ups, and prototypes used to explore new
-              ideas in public.
-            </p>
-          </article>
+      <section id="work" class="tile tile--parchment" aria-labelledby="work-title">
+        <div class="tile__inner">
+          <div class="tile__copy">
+            <h2 id="work-title">Selected directions.</h2>
+            <p class="tagline">A small portfolio surface for current and future work.</p>
+            <div class="utility-grid">
+              <article class="utility-card">
+                <h3>Web Applications</h3>
+                <p>
+                  Responsive interfaces shaped around clarity, accessibility,
+                  and maintainable front-end code.
+                </p>
+                <a href="#contact">Learn more</a>
+              </article>
+              <article class="utility-card">
+                <h3>Developer Tools</h3>
+                <p>
+                  Utilities and workflows that make everyday engineering tasks
+                  faster, cleaner, and easier to repeat.
+                </p>
+                <a href="#contact">Learn more</a>
+              </article>
+              <article class="utility-card">
+                <h3>Learning Notes</h3>
+                <p>
+                  Small experiments, prototypes, and write-ups for exploring new
+                  ideas in public.
+                </p>
+                <a href="#contact">Learn more</a>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="resume" aria-labelledby="resume-title">
-        <h2 id="resume-title">CV / Resume</h2>
-        <div class="resume-panel">
-          <p>
-            Download or open my current CV as a PDF.
-          </p>
-          <a class="button" href="assets/cv.pdf">Open CV PDF</a>
+      <section id="resume" class="tile tile--dark-2" aria-labelledby="resume-title">
+        <div class="tile__inner">
+          <div class="tile__copy">
+            <h2 id="resume-title">CV, ready to open.</h2>
+            <p class="tagline">A concise PDF version of my background.</p>
+            <div class="cta-row">
+              <a class="button" href="assets/cv.pdf">Open CV PDF</a>
+              <a class="button button--secondary" href="#contact">Get in touch</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p class="section-lead">
-          Add your preferred email, GitHub, LinkedIn, or other profile links
-          here when you are ready to share them.
-        </p>
+      <section id="contact" class="tile tile--light" aria-labelledby="contact-title">
+        <div class="tile__inner">
+          <div class="tile__copy">
+            <h2 id="contact-title">Make it yours.</h2>
+            <p class="tagline">Add your preferred email, GitHub, or LinkedIn.</p>
+            <div class="resume-strip">
+              <p>
+                This site is intentionally static, responsive, and ready for
+                GitHub Pages.
+              </p>
+              <a class="button" href="assets/cv.pdf">View CV</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2026 ldhdev916. Built for GitHub Pages.</p>
+    <footer class="footer">
+      <div class="footer__inner">
+        <p>&copy; 2026 ldhdev916. Built for GitHub Pages.</p>
+      </div>
     </footer>
   </body>
 </html>
